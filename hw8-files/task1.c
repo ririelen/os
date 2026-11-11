@@ -54,6 +54,9 @@ int main() {
 		bytes_written = write(fdd, buffer, bytes_read);
 		if (bytes_written == -1) {
 			perror("Write failed");
+			close(fds);
+			close(fdd);
+			exit(1);
 		}
 		flag = (bytes_written > 0);
 		bytes_read = 0;
@@ -61,5 +64,7 @@ int main() {
 		bytes_written = 0;
 	}
 	printf("Copied %d bytes\n", copied_total);
+	close(fds);
+	close(fdd);
 }
 
